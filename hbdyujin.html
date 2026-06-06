@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🎂 Rundown Ulang Tahun My Yujin ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #fdf4e8 0%, #ffe4ef 100%);
+            font-family: 'Inter', sans-serif;
+            color: #3b2a28;
+            padding: 2rem 1.2rem;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(#f5a3b3 1.5px, transparent 1.5px);
+            background-size: 32px 32px;
+            pointer-events: none;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .card {
+            background: rgba(255, 252, 245, 0.94);
+            backdrop-filter: blur(2px);
+            border-radius: 56px 48px 64px 48px;
+            box-shadow: 0 30px 50px -18px rgba(0, 0, 0, 0.25), 0 4px 14px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid rgba(255, 200, 190, 0.6);
+        }
+
+        .hero {
+            background: linear-gradient(125deg, #ffb3ba, #ffd9c5, #ffe0b5);
+            padding: 2rem 1.5rem 1.8rem;
+            text-align: center;
+            border-bottom: 1px solid #fff3e6;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: #a1342c;
+            text-shadow: 2px 2px 0 #ffe0aa;
+            letter-spacing: -0.3px;
+        }
+
+        .hero h1 span {
+            display: inline-block;
+            /* animasi loveBeat dihapus sesuai permintaan: flat */
+        }
+
+        .hero .sub {
+            font-size: 1rem;
+            font-weight: 600;
+            background: #fff2eacc;
+            display: inline-block;
+            padding: 0.4rem 1.4rem;
+            border-radius: 60px;
+            margin-top: 0.8rem;
+            backdrop-filter: blur(4px);
+            color: #b5443a;
+        }
+
+        .content {
+            padding: 2rem 1.8rem 2rem;
+        }
+
+        .rundown-title {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1.2rem;
+            border-bottom: 2px dashed #ffbcac;
+            padding-bottom: 0.6rem;
+        }
+
+        .rundown-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: #b5453a;
+        }
+
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin: 1.6rem 0 2rem;
+        }
+
+        .timeline-item {
+            background: white;
+            border-radius: 60px;
+            padding: 0.7rem 1rem 0.7rem 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            transition: all 0.2s;
+            border: 1px solid #ffe3da;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 20px -8px rgba(243, 108, 108, 0.2);
+            border-color: #ffc8bb;
+        }
+
+        .time-badge {
+            background: #ffe0d6;
+            border-radius: 60px;
+            padding: 0.4rem 1rem;
+            font-weight: 800;
+            font-size: 0.85rem;
+            color: #bc4032;
+            min-width: 100px;
+            text-align: center;
+            letter-spacing: 0.2px;
+        }
+
+        .event-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .event-icon {
+            font-size: 1.7rem;
+        }
+
+        .event-title {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #2f221f;
+        }
+
+        .btn-checklist {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            transition: 0.1s;
+            padding: 6px;
+            border-radius: 50%;
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-checklist:hover {
+            background: #ffe0d6;
+            transform: scale(1.04);
+        }
+
+        .completed .event-title {
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+
+        .completed .event-icon {
+            opacity: 0.6;
+        }
+
+        .extra-notes {
+            background: #fff7ef;
+            border-radius: 36px;
+            padding: 1.2rem 1.5rem;
+            margin-top: 1.8rem;
+            border: 1px solid #ffe2d4;
+        }
+
+        .extra-notes h3 {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: #c05e4e;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.7rem;
+        }
+
+        .extra-notes p {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b3c36;
+            text-align: center;
+            padding: 0.5rem 0;
+        }
+
+        .date-display {
+            background: #ffebe4;
+            border-radius: 50px;
+            padding: 0.7rem 1.5rem;
+            margin: 0 0 1.5rem 0;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #b63e2e;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid #ffd9ce;
+        }
+
+        .footer {
+            background: #fce9e2;
+            text-align: center;
+            padding: 1.2rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #b44a3b;
+            border-top: 1px solid #ffd2c4;
+        }
+
+        button {
+            background: none;
+            border: none;
+        }
+
+        @media (max-width: 580px) {
+            body {
+                padding: 1rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .time-badge {
+                min-width: 85px;
+                font-size: 0.7rem;
+                padding: 0.3rem 0.8rem;
+            }
+            .timeline-item {
+                padding: 0.6rem;
+                border-radius: 40px;
+            }
+            .event-title {
+                font-size: 0.9rem;
+            }
+            .rundown-title h2 {
+                font-size: 1.5rem;
+            }
+            .date-display {
+                font-size: 1.1rem;
+                padding: 0.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card">
+        <div class="hero">
+            <h1>🎂 Happy Birthday, <span>my yujin</span> 🎂</h1>
+            <div class="sub">✨ RUNDOWN SPESIAL HARI INI ✨</div>
+        </div>
+
+        <div class="content">
+            <!-- Tanggal countdown diganti dengan teks 7 Juni 2026 (tanpa animasi countdown) -->
+            <div class="date-display">
+                🎈 7 Juni 2026 🎈
+            </div>
+
+            <div class="rundown-title">
+                <h2>📋 Rundown Lengkap</h2>
+            </div>
+
+            <div class="timeline" id="timelineList">
+                <!-- akan diisi javascript dengan rundown tanpa deskripsi -->
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; margin-top: -0.5rem; margin-bottom: 0.5rem;">
+                <button id="resetCheckBtn" style="background: #ffdfd5; padding: 6px 18px; border-radius: 40px; font-size: 0.7rem; font-weight: 600; color: #b44a3b; cursor: pointer; display: flex; align-items: center; gap: 5px;">🔄 Reset Centangan</button>
+            </div>
+
+            <div class="extra-notes">
+                <h3>📝 Catatan 💌</h3>
+                <p>💖 selalu jadi yujinku yang cantikk ya 💖</p>
+            </div>
+        </div>
+        <div class="footer">
+            🌸 Happy birthday yujinku sayangku duniaku cintaku 🌸
+        </div>
+    </div>
+</div>
+
+<script>
+    // RUNDOWN tanpa deskripsi, hanya judul kegiatan dengan perubahan yang diminta:
+    // - "Ibadah di GPIB Gideon (sampai selesai)" -> jadi "Ibadah di GPIB Gideon"
+    // - "Dinner di Anthem Jakarta" -> jadi "Dinner"
+    const rundownData = [
+        { time: "07:00", icon: "🌅", title: "Bangun pagi" },
+        { time: "08:20", icon: "🚗", title: "OTW GPIB Gideon" },
+        { time: "08:30", icon: "⛪", title: "Tiba di GPIB Gideon" },
+        { time: "09:00", icon: "🕯️", title: "Ibadah di GPIB Gideon" },        // (sampai selesai) dihapus
+        { time: "11:00", icon: "🍗", title: "KFC Lenteng Agung" },
+        { time: "12:00", icon: "🏠", title: "Balik / Istirahat" },
+        { time: "16:00", icon: "🚕", title: "OTW Lenscape Tebet" },
+        { time: "16:40", icon: "📸", title: "Photo Studio di Lenscape Tebet" },
+        { time: "17:10", icon: "🚖", title: "OTW Anthem Jakarta" },
+        { time: "19:00", icon: "🍽️", title: "Dinner" },                       // "di Anthem Jakarta" dihapus
+        { time: "21:00", icon: "🌙", title: "Balik ke UI" }
+    ];
+
+    // Status checklist (completed/not)
+    let completedStatus = [];
+
+    // Load from localStorage
+    function loadCompleted() {
+        const saved = localStorage.getItem('birthdayRundownMyYujin');
+        if(saved) {
+            try {
+                const parsed = JSON.parse(saved);
+                if(Array.isArray(parsed) && parsed.length === rundownData.length) {
+                    completedStatus = parsed;
+                    return;
+                }
+            } catch(e) {}
+        }
+        completedStatus = new Array(rundownData.length).fill(false);
+    }
+
+    function saveCompleted() {
+        localStorage.setItem('birthdayRundownMyYujin', JSON.stringify(completedStatus));
+    }
+
+    // Render timeline dengan hanya judul (tanpa deskripsi)
+    function renderTimeline() {
+        const container = document.getElementById('timelineList');
+        if(!container) return;
+        container.innerHTML = '';
+
+        rundownData.forEach((item, idx) => {
+            const isChecked = completedStatus[idx];
+            const itemDiv = document.createElement('div');
+            itemDiv.className = `timeline-item ${isChecked ? 'completed' : ''}`;
+            
+            itemDiv.innerHTML = `
+                <div class="time-badge">⏰ ${item.time}</div>
+                <div class="event-info">
+                    <div class="event-icon">${item.icon}</div>
+                    <div class="event-title">${item.title}</div>
+                </div>
+                <button class="btn-checklist" data-idx="${idx}" aria-label="centang kegiatan">
+                    ${isChecked ? '✅' : '◻️'}
+                </button>
+            `;
+            container.appendChild(itemDiv);
+        });
+
+        // Attach event listeners ke tombol checklist
+        document.querySelectorAll('.btn-checklist').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idxAttr = btn.getAttribute('data-idx');
+                if(idxAttr !== null) {
+                    const idxNum = parseInt(idxAttr, 10);
+                    if(!isNaN(idxNum)) {
+                        completedStatus[idxNum] = !completedStatus[idxNum];
+                        saveCompleted();
+                        renderTimeline();
+                        showFloatingNote(completedStatus[idxNum] ? '✔️ Selesai! lanjut ke agenda berikutnya 💪' : '↩️ Centang dibatalkan');
+                    }
+                }
+            });
+        });
+    }
+
+    // feedback notifikasi kecil
+    function showFloatingNote(msg) {
+        const toast = document.createElement('div');
+        toast.innerText = msg;
+        toast.style.position = 'fixed';
+        toast.style.bottom = '30px';
+        toast.style.left = '50%';
+        toast.style.transform = 'translateX(-50%)';
+        toast.style.backgroundColor = '#fecec0';
+        toast.style.color = '#632e24';
+        toast.style.padding = '8px 24px';
+        toast.style.borderRadius = '50px';
+        toast.style.fontWeight = '500';
+        toast.style.fontSize = '0.85rem';
+        toast.style.boxShadow = '0 8px 20px rgba(0,0,0,0.1)';
+        toast.style.zIndex = '999';
+        toast.style.backdropFilter = 'blur(6px)';
+        toast.style.fontFamily = 'Inter, sans-serif';
+        document.body.appendChild(toast);
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }, 1700);
+    }
+
+    function resetAllChecklist() {
+        if(confirm('Reset semua centangan rangkaian acara? (rencana tetap tersimpan)')) {
+            completedStatus.fill(false);
+            saveCompleted();
+            renderTimeline();
+            showFloatingNote('🧹 Semua centangan sudah direset, selamat menikmati setiap momen!');
+        }
+    }
+
+    // Event & init
+    window.addEventListener('DOMContentLoaded', () => {
+        loadCompleted();
+        renderTimeline();
+        const resetBtn = document.getElementById('resetCheckBtn');
+        if(resetBtn) resetBtn.addEventListener('click', resetAllChecklist);
+    });
+</script>
+</body>
+</html>
